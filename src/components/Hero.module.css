@@ -1,0 +1,45 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  padding: 1.25rem var(--gutter) clamp(2rem, 5vh, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  column-gap: clamp(1.5rem, 4vw, 4.5rem);
+  align-items: end;
+}
+.terrain { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; color: var(--contour); opacity: 0.62; }
+
+.bar { grid-column: 1 / -1; align-self: start; display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; font-size: 1rem; font-weight: 600; }
+.bar ul { display: flex; gap: clamp(0.9rem, 2vw, 2rem); }
+.bar a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.bar a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.35em; text-decoration-color: var(--flag); }
+
+.name {
+  align-self: center;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(4rem, min(15vw, 34vh), 19rem);
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+.line { display: flex; width: max-content; font-stretch: 100%; }
+.line + .line { margin-top: 0.06em; }
+
+.portrait { align-self: center; width: clamp(240px, 26vw, 380px); aspect-ratio: 1; border: 6px solid var(--flag); border-radius: 47% 53% 44% 56% / 52% 45% 55% 48%; overflow: hidden; background: var(--forest); }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.intro { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; }
+.intro p { max-width: 36ch; font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 500; line-height: 1.35; text-wrap: pretty; background: var(--paper); box-shadow: 0 0 1.5rem 1.5rem var(--paper); }
+.cta { display: inline-flex; align-items: center; min-height: 60px; padding: 0 2rem; border-radius: 999px; background: var(--flag); color: var(--ink); font-weight: 700; font-size: 1.2rem; text-decoration: none; transition: background 0.2s, color 0.2s; }
+.cta:hover { background: var(--ink); color: var(--paper-high); }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto; row-gap: 1.75rem; align-content: space-between; }
+  .bar { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+  .name { font-size: 21.5vw; }
+  .portrait { justify-self: end; width: min(62vw, 300px); }
+}

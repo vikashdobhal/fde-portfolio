@@ -1,0 +1,44 @@
+.route { background: var(--forest); color: var(--paper-high); }
+.stage { padding: clamp(4rem, 9vh, 7rem) var(--gutter); display: flex; flex-direction: column; gap: 2.5rem; }
+.stage h2 { max-width: 17ch; }
+
+.ridge { display: none; width: 100%; overflow: visible; }
+.land { fill: #164239; }
+.path { fill: none; stroke: var(--forest-line); stroke-width: 3; }
+.trail { fill: none; stroke: var(--flag); stroke-width: 5; stroke-linecap: round; }
+.stop { fill: var(--forest); stroke: var(--paper-high); stroke-width: 3; }
+.pole { stroke: var(--paper-high); stroke-width: 4; stroke-linecap: round; }
+.flag { fill: var(--flag); }
+
+.steps { display: grid; border-left: 4px solid var(--flag); }
+.steps li { padding: 0 0 2rem 1.5rem; }
+.steps li:last-child { padding-bottom: 0; }
+.steps h3 { font-family: var(--display); font-stretch: 110%; font-weight: 800; font-size: 1.5rem; line-height: 1.2; margin-bottom: 0.4rem; }
+.steps h3 span { color: var(--flag); margin-right: 0.15em; }
+.steps p { color: var(--mist); max-width: 42ch; }
+
+@media (min-width: 900px) {
+  .ridge { display: block; }
+  .steps { grid-template-columns: repeat(5, 1fr); border-left: 0; }
+  .steps li { padding: 0 clamp(0.5rem, 1.2vw, 1.25rem); }
+  .steps h3 { font-size: clamp(1.15rem, 1.7vw, 1.6rem); }
+  .steps p { font-size: 1.0625rem; line-height: 1.45; }
+}
+@media (min-width: 900px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  .route { height: 280vh; }
+  /* Ridge and steps share one width, so each step sits under its peak. */
+  .stage {
+    --title: clamp(2.1rem, min(4.6vw, 8.5vh), 4.5rem);
+    --span: min(100%, calc((88vh - 2 * var(--title) - 10.5rem) * 2.79));
+    position: sticky; top: 0; height: 100vh; padding-block: 6vh; gap: 1rem;
+  }
+  .stage h2 { font-size: var(--title); }
+  /* The title is three lines; the ridge rises into the empty space beside its last one. */
+  .ridge { width: var(--span); margin-top: calc(-1 * var(--title)); }
+  .steps { width: var(--span); }
+  .steps h3 { font-size: clamp(1.1rem, min(1.7vw, 2.8vh), 1.6rem); white-space: nowrap; }
+  .steps p { font-size: clamp(1rem, 1.9vh, 1.125rem); }
+  .steps li { transition: color 0.35s; }
+  .steps li p, .steps li h3, .steps li h3 span { transition: color 0.35s; }
+  .steps li:not([data-reached]) :is(h3, h3 span, p) { color: #86a398; }
+}
